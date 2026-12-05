@@ -7,6 +7,7 @@
 | File or folder | What it is |
 | --- | --- |
 | `xrp_sim/` | The finished XRP simulator (Steps 2 to 5, all changes made and tested) |
+| `xrp_sim/tests/` | The tests: `xrp_tests.gd` (46 automatic checks), `maze_stress.gd` (checks many generated mazes), `level_report.gd` (level difficulty table) and `imitation_data.gd` (records the teacher for Step 7) |
 | `felix/with_sims.sh` | F.E.L.I.X.'s Mac/Linux helper script, with one extra line so `--sim xrp` works (Step 7a) |
 | `felix/with_sims.ps1` | The same for Windows PowerShell |
 | `felix/models/xrp_imitate.txt` | A first trained XRP brain; it solved 130 of 130 unseen mazes and levels in testing |

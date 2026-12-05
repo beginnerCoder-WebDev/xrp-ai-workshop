@@ -43,6 +43,17 @@ Prefer one long page, or want to print it? The whole guide is also in [guide/XRP
 
 [starter/XRP-sim-starter.zip](starter/XRP-sim-starter.zip) holds the finished `xrp_sim` with every change from Steps 2 to 7 made and tested, plus a first trained brain. Use it to check your own work, or to catch up if you fall behind. See [starter/README.md](starter/README.md) for how to use it.
 
+It also includes the tests, in `xrp_sim/tests/`:
+
+| Test | What it checks |
+| --- | --- |
+| `xrp_tests.gd` | 46 automatic checks: the connection, two-wheel driving, the ultrasonic sensor, value ranges, repeatability, every hand-made level and every maze difficulty |
+| `maze_stress.gd` | Generates many mazes per difficulty and checks every one |
+| `level_report.gd` | Prints the difficulty table of the hand-made levels |
+| `imitation_data.gd` | Not a check: records the hand-written driver for training the first brain (Step 7) |
+
+Run the main checks from the `FELIX-AI` folder with `godot --headless --path xrp_sim --script res://tests/xrp_tests.gd`. Expect `46 checks, 0 failures`. [Step 6](docs/06-drive-and-check.md) explains the output.
+
 ## What's in this repository
 
 ```
@@ -57,7 +68,7 @@ xrp-ai-workshop/
 │   └── XRP-simulator-guide.md   the whole guide on one page
 ├── starter/
 │   ├── README.md                how to use the zip
-│   └── XRP-sim-starter.zip      finished xrp_sim + helper scripts + a trained brain
+│   └── XRP-sim-starter.zip      finished xrp_sim (with its tests) + helper scripts + a trained brain
 └── java/
     └── FelixBrain.java          runs a trained brain in WPILib Java, for real XRPs later
 ```

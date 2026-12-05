@@ -18,7 +18,7 @@ The workshop builds on [F.E.L.I.X.](https://github.com/Aeligal/FELIX-AI), an ope
 - An internet connection to download the tools in Step 1.
 - No XRP robot. Everything runs in simulation. Step 3 explains how to measure a real XRP later.
 
-The commands in the guide are for Windows PowerShell. Step 1 ends with the differences for Mac and Linux.
+The commands in the guide are for Windows PowerShell. Step 1 ends with the differences for Mac and Linux. On Windows, [setup-shortcuts.ps1](setup-shortcuts.ps1) sets up the short commands `godot` and `felix` once, so you don't have to type full paths (Step 1d).
 
 ## The steps
 
@@ -27,7 +27,7 @@ Work through them in order. Each page ends with links to the previous and next s
 | Step | What you do |
 | --- | --- |
 | [Overview](docs/00-overview.md) | How the project works and what changes |
-| [1. Set up the computer](docs/01-setup.md) | Install Godot and MinGW, download F.E.L.I.X., build its trainer, watch it drive |
+| [1. Set up the computer](docs/01-setup.md) | Install Godot and MinGW, download F.E.L.I.X., build its trainer, set up the short commands, watch it drive |
 | [2. Copy the simulator](docs/02-copy-the-simulator.md) | Make your own `xrp_sim` folder from `felix_sim` |
 | [3. XRP sizes and speeds](docs/03-xrp-sizes-and-speeds.md) | How maze size works; set the XRP's real size, speed and sensor numbers in `config.gd` |
 | [4. XRP sensors](docs/04-xrp-sensors.md) | Two-wheel driving and the XRP's 8 sensor values in `sim_core.gd` |
@@ -69,8 +69,9 @@ xrp-ai-workshop/
 ├── starter/
 │   ├── README.md                how to use the zip
 │   └── XRP-sim-starter.zip      finished xrp_sim (with its tests) + helper scripts + a trained brain
-└── java/
-    └── FelixBrain.java          runs a trained brain in WPILib Java, for real XRPs later
+├── java/
+│   └── FelixBrain.java          runs a trained brain in WPILib Java, for real XRPs later
+└── setup-shortcuts.ps1          one-time Windows setup: makes the short commands godot and felix
 ```
 
 ## Credits

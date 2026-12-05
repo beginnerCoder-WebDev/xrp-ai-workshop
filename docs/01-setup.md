@@ -35,15 +35,37 @@ ctest --test-dir build                     # test it
 - `test_mlp` needs a file (`data/reference_model.txt`) that was never uploaded to GitHub.
 - `test_remote_train` has one Windows-only check that expects "refused" but gets "timed out". Its line `corridor: ... trained success 100%` shows the trainer works.
 
-## 1d. Give Godot a short name
+## 1d. Set up the short commands `godot` and `felix`
 
-The Godot download has two programs. Use the one ending in `_console.exe`: it shows results in PowerShell, which later steps need.
+Instead of typing full paths every time, run this workshop's setup script **once**. It makes two short commands that work in every new PowerShell window:
+
+| Command | Runs |
+| --- | --- |
+| `godot` | The Godot simulator (the version ending in `_console.exe`, which shows results in PowerShell) |
+| `felix` | The trainer, `felix\build\felix_agent.exe` |
+
+1. Download [setup-shortcuts.ps1](../setup-shortcuts.ps1) from this repository (open it, then the download button) into your Downloads folder.
+2. In PowerShell:
+
+```powershell
+cd $HOME\Downloads
+powershell -ExecutionPolicy Bypass -File .\setup-shortcuts.ps1
+```
+
+   `-ExecutionPolicy Bypass` only lets this one script run; it changes no Windows setting. The script looks for Godot in your Downloads, Desktop and Documents folders and asks for the path if it can't find it.
+
+3. Close PowerShell and open a new window. Check that both work: `godot --version` and `felix --help`.
+
+From now on the guide's `.\build\felix_agent.exe` can be typed as just `felix`. Run it from the `felix` folder, because paths like `models/felix_general.txt` are looked up from the folder you're in.
+
+**If the script can't be used**, set the short names by hand in each new window:
 
 ```powershell
 Set-Alias godot "C:\path\to\Godot_v4.7.2-stable_win64_console.exe"
+Set-Alias felix "$HOME\FELIX-AI\felix\build\felix_agent.exe"
 ```
 
-This lasts until you close the window, so repeat it in each new PowerShell window.
+If your Windows user name or the Godot folder has letters outside the English alphabet and `godot` doesn't start, move Godot to a simple folder such as `C:\Godot` and run the script again with `-GodotPath "C:\Godot\Godot_v4.7.2-stable_win64_console.exe"`.
 
 ## 1e. Watch F.E.L.I.X. drive
 

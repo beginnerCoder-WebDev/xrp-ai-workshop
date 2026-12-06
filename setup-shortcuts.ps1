@@ -61,7 +61,8 @@ Set-Content -Path (Join-Path $bin "godot.cmd") -Value ('@"' + $GodotPath + '" %*
 # 4. Add FELIX-AI\bin to this user's PATH, once.
 $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
 if (-not $userPath) { $userPath = "" }
-$parts = $userPath -split ";" | Where-Object { $_ -ne "" }
+# @( ) keeps this a list even when PATH has only one entry; otherwise "+" below would glue two paths into one.
+$parts = @($userPath -split ";" | Where-Object { $_ -ne "" })
 if ($parts -notcontains $bin) {
     [Environment]::SetEnvironmentVariable("Path", (($parts + $bin) -join ";"), "User")
     Write-Host "Added $bin to your PATH."
